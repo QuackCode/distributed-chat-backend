@@ -9,9 +9,13 @@ public class CreateMessageRequest {
     public CreateMessageRequest() {
     }
 
-    public Long getRoomId() { return roomId; }
+    public Long getRoomId() {
+        return roomId;
+    }
 
-    public void setRoomId(Long roomId) { this.roomId = roomId; }
+    public void setRoomId(Long roomId) {
+        this.roomId = roomId;
+    }
 
     public String getSenderUsername() {
         return senderUsername;

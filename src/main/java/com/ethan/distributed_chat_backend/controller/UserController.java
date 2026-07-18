@@ -5,6 +5,8 @@ import com.ethan.distributed_chat_backend.dto.RegisterRequest;
 import com.ethan.distributed_chat_backend.model.User;
 import com.ethan.distributed_chat_backend.service.UserService;
 import org.springframework.web.bind.annotation.*;
+import com.ethan.distributed_chat_backend.dto.LoginResponse;
+
 
 @RestController
 @RequestMapping("/users")
@@ -22,7 +24,7 @@ public class UserController {
     }
 
     @PostMapping("/login")
-    public boolean login(@RequestBody LoginRequest request) {
+    public LoginResponse login(@RequestBody LoginRequest request) {
         return userService.login(request);
     }
 }
