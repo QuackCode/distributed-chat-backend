@@ -4,6 +4,8 @@ import com.ethan.distributed_chat_backend.dto.LoginRequest;
 import com.ethan.distributed_chat_backend.dto.RegisterRequest;
 import com.ethan.distributed_chat_backend.model.User;
 import com.ethan.distributed_chat_backend.service.UserService;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import com.ethan.distributed_chat_backend.dto.LoginResponse;
 
@@ -24,7 +26,14 @@ public class UserController {
     }
 
     @PostMapping("/login")
-    public LoginResponse login(@RequestBody LoginRequest request) {
-        return userService.login(request);
+    public ResponseEntity<LoginResponse> login(@RequestBody LoginRequest request) {
+
+        LoginResponse response = userService.login(request);
+
+        if (response == null) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
+        }
+
+        return ResponseEntity.ok(response);
     }
 }

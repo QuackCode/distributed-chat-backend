@@ -11,23 +11,17 @@ import org.springframework.stereotype.Controller;
 public class ChatWebSocketController {
 
     private final MessageService messageService;
-    private final SimpMessagingTemplate messagingTemplate;
 
-    public ChatWebSocketController(MessageService messageService, SimpMessagingTemplate messagingTemplate) {
-
+    public ChatWebSocketController(MessageService messageService) {
         this.messageService = messageService;
-        this.messagingTemplate = messagingTemplate;
     }
 
     @MessageMapping("/send")
     public void sendMessage(CreateMessageRequest request) {
 
-        Message savedMessage = messageService.createMessage(request.getRoomId(), request);
+        System.out.println("Controller received: " + request.getContent());
 
-        if (savedMessage == null) {
-            return;
-        }
+        messageService.createMessage(request.getRoomId(), request);
 
-        messagingTemplate.convertAndSend("/topic/rooms/" + request.getRoomId(), savedMessage);
     }
 }
