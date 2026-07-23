@@ -48,6 +48,7 @@ public class SecurityConfig {
                                 "/chat/**",
                                 "/users/login",
                                 "/users/register",
+                                "/rooms/**",
                                 "/ws/**"
                         ).permitAll()
                         .anyRequest().authenticated()

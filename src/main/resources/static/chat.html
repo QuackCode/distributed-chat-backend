@@ -7,6 +7,12 @@
 
 <h2>Chat Test</h2>
 
+<h3>Rooms</h3>
+
+<ul id="rooms"></ul>
+
+<hr>
+
 <input id="message" type="text">
 <button onclick="sendMessage()">Send</button>
 
@@ -19,22 +25,87 @@
 
     let stompClient;
 
+    let currentRoomId = 1;
+
+    let roomSubscription;
+
     const socket = new SockJS('/chat');
 
     stompClient = Stomp.over(socket);
+
+    function displayRoom(room) {
+
+    const li = document.createElement("li");
+
+    li.innerText = room.name;
+    li.style.cursor = "pointer";
+
+    li.onclick = function () {
+        switchRoom(room.id);
+    };
+
+    document.getElementById("rooms")
+        .appendChild(li);
+    }
+
+    function loadRooms() {
+
+        fetch("/rooms")
+            .then(response => response.json())
+            .then(rooms => {
+
+                rooms.forEach(room => {
+                    displayRoom(room);
+                });
+
+            })
+            .catch(console.error);
+    }
 
     function displayMessage(message) {
 
         const li = document.createElement("li");
 
+        const sender = message.senderUsername || message.sender;
+
         li.innerText =
-            message.sender + ": " + message.content;
+            sender + ": " + message.content;
 
         document.getElementById("messages")
             .appendChild(li);
     }
 
-    fetch("/rooms/1/messages")
+    function switchRoom(roomId) {
+
+        console.log("Switching to room", roomId);
+
+        currentRoomId = roomId;
+
+        roomSubscription.unsubscribe();
+
+        document.getElementById("messages").innerHTML = "";
+
+        fetch(`/rooms/${currentRoomId}/messages`)
+            .then(response => response.json())
+            .then(messages => {
+
+                messages.forEach(displayMessage);
+
+            });
+
+        roomSubscription = stompClient.subscribe(
+            `/topic/rooms/${currentRoomId}`,
+            function(message) {
+
+                displayMessage(JSON.parse(message.body));
+
+            }
+        );
+    }
+
+    loadRooms();
+
+    fetch(`/rooms/${currentRoomId}/messages`)
         .then(response => response.json())
         .then(messages => {
 
@@ -51,12 +122,15 @@
 
         console.log("Connected!");
 
-        stompClient.subscribe('/topic/rooms/1', function (message) {
+        roomSubscription = stompClient.subscribe(
+            `/topic/rooms/${currentRoomId}`,
+            function (message) {
 
-            const data = JSON.parse(message.body);
+                const data = JSON.parse(message.body);
 
-            displayMessage(data);
-        });
+                displayMessage(data);
+            }
+        );
     });
 
     function sendMessage() {
@@ -65,7 +139,7 @@
             "/app/send",
             {},
             JSON.stringify({
-                roomId: 1,
+                roomId: currentRoomId,
                 senderUsername: "ethan",
                 content: document.getElementById("message").value
             })
