@@ -7,6 +7,8 @@
 
 <h2>Chat Test</h2>
 
+<button onclick="createRoom()">+ Create Room</button>
+
 <h3>Rooms</h3>
 
 <ul id="rooms"></ul>
@@ -46,6 +48,36 @@
 
     document.getElementById("rooms")
         .appendChild(li);
+    }
+
+    async function createRoom() {
+
+        const roomName = prompt("Enter room name:");
+
+        if (!roomName) {
+            return;
+        }
+
+        const response = await fetch("/rooms", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": "Bearer " + localStorage.getItem("token")
+            },
+            body: JSON.stringify({
+                name: roomName
+            })
+        });
+
+        if (!response.ok) {
+            alert("Failed to create room.");
+            return;
+        }
+
+        const room = await response.json();
+
+        displayRoom(room);
+        switchRoom(room.id);
     }
 
     function loadRooms() {
