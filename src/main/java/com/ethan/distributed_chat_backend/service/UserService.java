@@ -11,7 +11,6 @@ import org.springframework.security.authentication.UsernamePasswordAuthenticatio
 import org.springframework.security.core.AuthenticationException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import com.ethan.distributed_chat_backend.dto.LoginResponse;
-import com.ethan.distributed_chat_backend.security.JwtService;
 
 @Service
 public class UserService {

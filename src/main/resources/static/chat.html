@@ -62,7 +62,7 @@
             method: "POST",
             headers: {
                 "Content-Type": "application/json",
-                "Authorization": "Bearer " + localStorage.getItem("token")
+                "Authorization": "Bearer " + localStorage.getItem("jwt")
             },
             body: JSON.stringify({
                 name: roomName
@@ -150,20 +150,25 @@
             console.error(error);
         });
 
-    stompClient.connect({}, function () {
+    stompClient.connect(
+        {
+            Authorization: "Bearer " + localStorage.getItem("jwt")
+        },
+        function () {
 
-        console.log("Connected!");
+            console.log("Connected!");
 
-        roomSubscription = stompClient.subscribe(
-            `/topic/rooms/${currentRoomId}`,
-            function (message) {
+            roomSubscription = stompClient.subscribe(
+                `/topic/rooms/${currentRoomId}`,
+                function (message) {
 
-                const data = JSON.parse(message.body);
+                    const data = JSON.parse(message.body);
 
-                displayMessage(data);
-            }
-        );
-    });
+                    displayMessage(data);
+                }
+            );
+        }
+    );
 
     function sendMessage() {
 
@@ -172,7 +177,6 @@
             {},
             JSON.stringify({
                 roomId: currentRoomId,
-                senderUsername: "ethan",
                 content: document.getElementById("message").value
             })
         );

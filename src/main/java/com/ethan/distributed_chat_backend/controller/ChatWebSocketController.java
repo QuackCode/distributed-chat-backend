@@ -1,11 +1,10 @@
 package com.ethan.distributed_chat_backend.controller;
 
 import com.ethan.distributed_chat_backend.dto.CreateMessageRequest;
-import com.ethan.distributed_chat_backend.model.Message;
 import com.ethan.distributed_chat_backend.service.MessageService;
 import org.springframework.messaging.handler.annotation.MessageMapping;
-import org.springframework.messaging.simp.SimpMessagingTemplate;
 import org.springframework.stereotype.Controller;
+import java.security.Principal;
 
 @Controller
 public class ChatWebSocketController {
@@ -17,11 +16,13 @@ public class ChatWebSocketController {
     }
 
     @MessageMapping("/send")
-    public void sendMessage(CreateMessageRequest request) {
+    public void sendMessage(CreateMessageRequest request,
+                            Principal principal) {
 
         System.out.println("Controller received: " + request.getContent());
+        System.out.println("Authenticated user: " + principal.getName());
 
-        messageService.createMessage(request.getRoomId(), request);
+        messageService.createMessage(request.getRoomId(), request, principal.getName());
 
     }
 }

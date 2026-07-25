@@ -5,6 +5,7 @@ import io.jsonwebtoken.security.Keys;
 import org.springframework.stereotype.Service;
 
 import javax.crypto.SecretKey;
+import java.time.Duration;
 import java.util.Date;
 
 import io.jsonwebtoken.Claims;
@@ -15,30 +16,23 @@ public class JwtService {
 
     private static final SecretKey SECRET_KEY =
             Keys.hmacShaKeyFor(
-                    "thisIsASecretKeyForJwtAuthentication12345"
-                            .getBytes()
+                    "thisIsASecretKeyForJwtAuthentication12345".getBytes()
             );
+
+    private static final long JWT_EXPIRATION =
+            Duration.ofDays(1).toMillis();
 
     public String generateToken(String username) {
 
-        return Jwts.builder()
-                .subject(username)
-                .issuedAt(new Date())
-                .expiration(
-                        new Date(System.currentTimeMillis() + 86400000)
-                )
-                .signWith(SECRET_KEY)
-                .compact();
-
+        return Jwts.builder().subject(username).issuedAt(
+                new Date()).expiration(new Date(System.currentTimeMillis()
+                + JWT_EXPIRATION)).signWith(SECRET_KEY).compact();
     }
 
     public String extractUsername(String token) {
 
-        Claims claims = Jwts.parser()
-                .verifyWith(SECRET_KEY)
-                .build()
-                .parseSignedClaims(token)
-                .getPayload();
+        Claims claims = Jwts.parser().verifyWith(
+                SECRET_KEY).build().parseSignedClaims(token).getPayload();
 
         return claims.getSubject();
     }
@@ -47,10 +41,8 @@ public class JwtService {
 
         try {
 
-            Jwts.parser()
-                    .verifyWith(SECRET_KEY)
-                    .build()
-                    .parseSignedClaims(token);
+            Jwts.parser().verifyWith(
+                    SECRET_KEY).build().parseSignedClaims(token);
 
             return true;
 
@@ -61,5 +53,4 @@ public class JwtService {
         }
 
     }
-
 }

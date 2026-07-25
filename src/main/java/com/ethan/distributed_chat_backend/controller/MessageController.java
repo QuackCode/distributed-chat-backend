@@ -1,6 +1,5 @@
 package com.ethan.distributed_chat_backend.controller;
 
-import com.ethan.distributed_chat_backend.dto.CreateMessageRequest;
 import com.ethan.distributed_chat_backend.model.Message;
 import com.ethan.distributed_chat_backend.service.MessageService;
 import org.springframework.web.bind.annotation.*;
@@ -15,14 +14,6 @@ public class MessageController {
 
     public MessageController(MessageService messageService) {
         this.messageService = messageService;
-    }
-
-    @PostMapping("/{roomId}/messages")
-    public Message createMessage(
-            @PathVariable Long roomId,
-            @RequestBody CreateMessageRequest request) {
-
-        return messageService.createMessage(roomId, request);
     }
 
     @GetMapping("/{roomId}/messages")

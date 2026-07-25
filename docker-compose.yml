@@ -17,15 +17,32 @@ services:
     ports:
       - "6379:6379"
 
-  backend:
+  backend-1:
     build: .
-    container_name: distributed-chat-backend
+    container_name: backend-1
     depends_on:
       - postgres
       - redis
     ports:
       - "8080:8080"
     environment:
+      SERVER_PORT: 8080
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/chatapp
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: postgres
+      SPRING_REDIS_HOST: redis
+      SPRING_REDIS_PORT: 6379
+
+  backend-2:
+    build: .
+    container_name: backend-2
+    depends_on:
+      - postgres
+      - redis
+    ports:
+      - "8081:8081"
+    environment:
+      SERVER_PORT: 8081
       SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/chatapp
       SPRING_DATASOURCE_USERNAME: postgres
       SPRING_DATASOURCE_PASSWORD: postgres

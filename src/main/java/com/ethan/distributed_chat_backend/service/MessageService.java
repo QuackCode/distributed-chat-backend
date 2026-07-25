@@ -28,7 +28,7 @@ public class MessageService {
         this.redisPublisher = redisPublisher;
     }
 
-    public Message createMessage(Long roomId, CreateMessageRequest request) {
+    public Message createMessage(Long roomId, CreateMessageRequest request, String senderUsername) {
 
         if (request.getContent() == null || request.getContent().isBlank()) {
             return null;
@@ -43,7 +43,7 @@ public class MessageService {
         Message message = new Message();
 
         message.setRoomId(roomId);
-        message.setSenderUsername(request.getSenderUsername());
+        message.setSenderUsername(senderUsername);
         message.setContent(request.getContent());
         message.setTimestamp(LocalDateTime.now());
 
