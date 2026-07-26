@@ -4,6 +4,7 @@ import com.ethan.distributed_chat_backend.dto.CreateMessageRequest;
 import com.ethan.distributed_chat_backend.service.MessageService;
 import org.springframework.messaging.handler.annotation.MessageMapping;
 import org.springframework.stereotype.Controller;
+
 import java.security.Principal;
 
 @Controller

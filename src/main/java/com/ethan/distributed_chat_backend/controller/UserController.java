@@ -1,13 +1,16 @@
 package com.ethan.distributed_chat_backend.controller;
 
 import com.ethan.distributed_chat_backend.dto.LoginRequest;
+import com.ethan.distributed_chat_backend.dto.LoginResponse;
 import com.ethan.distributed_chat_backend.dto.RegisterRequest;
 import com.ethan.distributed_chat_backend.model.User;
 import com.ethan.distributed_chat_backend.service.UserService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
-import com.ethan.distributed_chat_backend.dto.LoginResponse;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
 
 
 @RestController

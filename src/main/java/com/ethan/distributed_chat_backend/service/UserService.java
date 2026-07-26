@@ -1,16 +1,16 @@
 package com.ethan.distributed_chat_backend.service;
 
 import com.ethan.distributed_chat_backend.dto.LoginRequest;
+import com.ethan.distributed_chat_backend.dto.LoginResponse;
 import com.ethan.distributed_chat_backend.dto.RegisterRequest;
 import com.ethan.distributed_chat_backend.model.User;
 import com.ethan.distributed_chat_backend.repository.UserRepository;
 import com.ethan.distributed_chat_backend.security.JwtService;
-import org.springframework.stereotype.Service;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.AuthenticationException;
 import org.springframework.security.crypto.password.PasswordEncoder;
-import com.ethan.distributed_chat_backend.dto.LoginResponse;
+import org.springframework.stereotype.Service;
 
 @Service
 public class UserService {

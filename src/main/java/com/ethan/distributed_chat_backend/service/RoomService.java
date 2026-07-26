@@ -1,8 +1,8 @@
 package com.ethan.distributed_chat_backend.service;
 
+import com.ethan.distributed_chat_backend.dto.CreateRoomRequest;
 import com.ethan.distributed_chat_backend.model.Room;
 import com.ethan.distributed_chat_backend.repository.RoomRepository;
-import com.ethan.distributed_chat_backend.dto.CreateRoomRequest;
 import org.springframework.stereotype.Service;
 
 import java.util.Collection;

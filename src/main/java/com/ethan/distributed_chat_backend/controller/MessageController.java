@@ -2,7 +2,10 @@ package com.ethan.distributed_chat_backend.controller;
 
 import com.ethan.distributed_chat_backend.model.Message;
 import com.ethan.distributed_chat_backend.service.MessageService;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
 
