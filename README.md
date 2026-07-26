@@ -120,13 +120,11 @@ Open the provided frontend in a browser and log in with a registered account to 
 
 ## Screenshots
 
-*To be added*
+<img width="1278" height="1196" alt="Screenshot 2026-07-25 191021" src="https://github.com/user-attachments/assets/2d0d1d29-e5e3-4932-96f4-728899d988fe" />
 
-- Login page
-- Chat interface
-- Multiple backend instances
-- Docker containers
-- Real-time messaging demonstration
+<img width="2016" height="1238" alt="Screenshot 2026-07-25 191059" src="https://github.com/user-attachments/assets/1f94d321-21a8-4bd5-a9e9-3edebb87e4d7" />
+
+[Distributed.Chat.Backend.Project.Presentation.pdf](https://github.com/user-attachments/files/30390799/Distributed.Chat.Backend.Project.Presentation.pdf)
 
 ---
 
