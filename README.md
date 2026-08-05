@@ -1,7 +1,6 @@
 # Distributed Chat Backend
 
-A distributed, scalable real-time chat backend built with **Spring Boot**, **WebSockets**, **Redis Pub/Sub**, *
-*PostgreSQL**, **Docker**, and **JWT authentication**.
+A distributed, scalable real-time chat backend built with **Spring Boot**, **WebSockets**, **Redis Pub/Sub**, **PostgreSQL**, **Docker**, and **JWT authentication**.
 
 ![Java](https://img.shields.io/badge/Java-21-blue)
 ![Spring Boot](https://img.shields.io/badge/Spring_Boot-3.5-green)
